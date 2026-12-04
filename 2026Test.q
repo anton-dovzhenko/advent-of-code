@@ -30,3 +30,59 @@ if[not 186276 193050 ~ .aoc2026.d1 .input.aoc2026.d1; '"[AssertionException] .ao
 if[not 16 11 30 35 ~ .aoc2026.d2.t1 each ("obbvb";"roygbv";"vbgyor";"vvvvvv"); '"[AssertionException] .aoc2026.d2.t1"];
 if[not 32 33 55 103 ~ .aoc2026.d2.t2 each ("rybryb";"vrvbvg";"groovyyoyo";"roygbvroygbvroygbv"); '"[AssertionException] .aoc2026.d2.t2"];
 
+
+//------------------------------------
+//Task 3
+.input.aoc2026.d3.t1: (
+    "#.###
+    .##.#
+    ##.##
+    .#.#.
+    .##.#";
+    "#...#..
+    .......
+    ..#...#
+    .......
+    #...#..
+    .......
+    ..#...#";
+    "#.#.#
+    .....
+    #.#.#
+    .....
+    #.#.#";
+    "#####
+    #####
+    #####
+    #####
+    #####"
+    );
+.input.aoc2026.d3.t2: (
+    ".#...
+    ....#
+    .....
+    #....
+    ...#.";
+    "..#....
+    ....#..
+    .#....#
+    ...#...
+    #....#.
+    ..#....
+    ....#..";
+    "#.###
+    .##.#
+    ##.##
+    .#.#.
+    .##.#";
+    "#######
+    #######
+    #######
+    #######
+    #######
+    #######
+    #######"
+    );
+if[not 1 2 5 30 ~ .aoc2026.d3.t1 each .input.aoc2026.d3.t1; '"[AssertionException] .aoc2026.d3.t1"];
+if[not 1 6 5 196 ~ .aoc2026.d3.t2 each .input.aoc2026.d3.t2; '"[AssertionException] .aoc2026.d3.t2"];
+

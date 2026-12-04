@@ -35,3 +35,38 @@
     sum (pairs k), 6 * sum x - 1
  };
 
+
+.aoc2026.d3.t1: {
+    x: "#"=trim each "\n" vs x;
+    p: {x cross y}'[where each x;til count x];
+    p: p where 0<count each p;
+    up: `#raze p;
+    `long$sum raze {[up;line]
+         pts: line cross line;
+         pts: pts where 0<pts[;2] - pts[;0];
+         pts: {d: x[2]-x[0]; 2 cut x + (0;d;0;d)} each pts;
+         all each pts in up
+     }[up] each p
+ };
+
+
+.aoc2026.d3.t2: {
+    x: "#"=trim each "\n" vs x;
+    p: raze {x cross y}'[where each x;til count x];
+    p: `u#100*p;
+    s: sum {[p;x]
+        a: x 0;
+        c: x 1;
+        if[a~c;:0b];
+        v: c - a;
+        v2: (neg v 1;v 0);
+        o: a + 0.5*v;
+        // b and d are integers, because p is multiplied by 100
+        b: `long$o + 0.5*v2;
+        d: `long$o - 0.5*v2;
+        all (b;d) in p
+    }[p] each (enlist each p) cross (enlist each p);
+    `long$s%4
+ };
+
+
