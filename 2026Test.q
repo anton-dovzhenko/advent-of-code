@@ -86,3 +86,30 @@ if[not 32 33 55 103 ~ .aoc2026.d2.t2 each ("rybryb";"vrvbvg";"groovyyoyo";"roygb
 if[not 1 2 5 30 ~ .aoc2026.d3.t1 each .input.aoc2026.d3.t1; '"[AssertionException] .aoc2026.d3.t1"];
 if[not 1 6 5 196 ~ .aoc2026.d3.t2 each .input.aoc2026.d3.t2; '"[AssertionException] .aoc2026.d3.t2"];
 
+//------------------------------------
+//Task 4
+.input.aoc2026.d4.t1:
+    "rgbrgbrgbr
+    ?rv
+    o??v???y
+    ??bg?v??
+    ??b?????
+    ???";
+.input.aoc2026.d4.t2:
+    "rro??
+    ?g
+    ?g???
+    ??r?????
+    ??g?
+    ??
+    yy?v?o
+    ???v
+    b?g??
+    ?y??v?or
+    ????r?o
+    ??
+    ?????
+    ?r??v?r";
+if[not 16 ~ .aoc2026.d4.t1 .input.aoc2026.d4.t1; '"[AssertionException] .aoc2026.d4.t1"];
+if[not 16 ~ .aoc2026.d4.t2 .input.aoc2026.d4.t2; '"[AssertionException] .aoc2026.d4.t2"];
+

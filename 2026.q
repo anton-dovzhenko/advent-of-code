@@ -70,3 +70,22 @@
  };
 
 
+.aoc2026.d4.t1: {
+    x: trim each "\n" vs x;
+    x: {1+first where
+        {[x;c] all 2>count each {x except "?"} each distinct each flip {[c;x] x,(c-count x)#"?"}[c]
+            each c cut x}[x] each 1+til count x} each x;
+    sum x
+ };
+
+
+.aoc2026.d4.t2: {
+    x: raze trim each "\n" vs x;
+    c: 1;
+    run: 1b;
+    while[run;
+          run: not {[c;x] all 2>count each {x except "?"} each distinct each flip {[c;x] x,(c-count x)#"?"}[c] each c cut x}[c;x];
+          c+: run];
+    c
+ };
+
