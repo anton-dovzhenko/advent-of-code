@@ -1,8 +1,8 @@
-# Advent of Code solutions
- 
-[Advent of Code](https://adventofcode.com/)  reference solutions in Q.
+# Advent of Code
 
-* Yearly solutions are in ```$yyyy.q``` files
-* Unit tests yearly solutions are in```${yyyy}Test.q``` files
-* Every solution has corresponding function which follows ```.aoc${yyyy}.d${day}.t${task_part}``` convention
+A collection of [Advent of Code](https://adventofcode.com/) solutions, 
+organized by year, with setup instructions and sample results.
 
+* Yearly solutions are stored in ```$yyyy.q``` files.
+* Unit tests for yearly solutions are stored in ```${yyyy}Test.q``` files.
+* Each solution has a corresponding function named ```.aoc${yyyy}.d${day}.t${taskPart}```.
