@@ -89,3 +89,37 @@
     c
  };
 
+
+.aoc2026.d5.runCmd: {[cap;x;cmd]
+    res: 0N;
+    if[cmd~"equal"; res: x];
+    if[cmd~"bksp"; res: x div 10];
+    if[cmd~"oct"; res: $[x=0;0;"J"$raze string 8 vs x]];
+    if["*" = first cmd; res: x * "J"$1_cmd];
+    if["/" = first cmd; res: x div "J"$1_cmd];
+    if[cmd like "*->*"; cmd: "->" vs cmd; res: "J"$ssr[string x;cmd 0;cmd 1]];
+    if[null res; res: (10 * x) + "J"$cmd];
+    $[res>cap;x;res]
+ };
+
+
+.aoc2026.d5.t1: {
+    x: -1_'1_'" " vs x;
+    x: x, enlist "equal";
+    n: distinct .aoc2026.d5.runCmd[`long$1e9;0] each x;
+    n: distinct .aoc2026.d5.runCmd[`long$1e9] ./: n cross enlist each x;
+    n: distinct .aoc2026.d5.runCmd[`long$1e9] ./: n cross enlist each x;
+    sum asc n
+ };
+
+
+.aoc2026.d5.t2: {
+    x: -1_'1_'" " vs x;
+    x: x, enlist "equal";
+    n: enlist 0;
+    nn: distinct .aoc2026.d5.runCmd[9999;0] each x;
+    while[sum[nn] > sum[n]; n: nn; nn: distinct .aoc2026.d5.runCmd[9999] ./: n cross enlist each x];
+    sum asc n
+ };
+
+

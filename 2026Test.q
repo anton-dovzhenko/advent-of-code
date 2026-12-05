@@ -113,3 +113,10 @@ if[not 1 6 5 196 ~ .aoc2026.d3.t2 each .input.aoc2026.d3.t2; '"[AssertionExcepti
 if[not 16 ~ .aoc2026.d4.t1 .input.aoc2026.d4.t1; '"[AssertionException] .aoc2026.d4.t1"];
 if[not 16 ~ .aoc2026.d4.t2 .input.aoc2026.d4.t2; '"[AssertionException] .aoc2026.d4.t2"];
 
+//------------------------------------
+//Task 5
+if[not 4268 ~ .aoc2026.d5.t1 "[9] [*9] [/2] [1->9] [oct] [bksp]"; '"[AssertionException] .aoc2026.d5.t1"];
+if[not 35332647 ~ .aoc2026.d5.t2 "[9] [*9] [/2] [1->9] [oct] [bksp]"; '"[AssertionException] .aoc2026.d5.t2"];
+
+
+
