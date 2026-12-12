@@ -122,6 +122,7 @@
     sum asc n
  };
 
+
 .aoc2026.d6.t1: {
     x: "-" vs/:trim each "\n" vs x;
     x[;0]: "J"$x[;0];
@@ -150,4 +151,15 @@
          ];
 
     "," sv string `long$exec first xy from x where loc=`SHOVEL
+ };
+
+
+.aoc2026.d8.t1: {
+    x: last each ": " vs/: trim each "\n" vs x;
+    seed: x 0;
+    start: "J"$x 1;
+    len: "J"$x 2;
+    n: 0;
+    while[count[seed] < start + len; seed,: reverse (n;n+1) sublist seed; n+:1];
+    (start-1;len) sublist seed
  };
