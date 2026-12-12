@@ -133,3 +133,21 @@
           x: x where (x[;0] in `u#keep)&(x[;1] in `u#keep)];
     first where 4=count each group x[;0]
  };
+
+
+.aoc2026.d7.t1: {
+    x: " " vs/:trim each "\n" vs x;
+    At: flip `loc`xy ! flip {(`$first x; "J"$"," vs last x)} each x where 4=count each x;
+    From: flip `loc`fr`xy ! flip {(`$first x; `$last x;"J"$"," vs x[2])} each x where 5=count each x;
+    Between: flip `loc`fr`to ! flip {`$x 0 3 5} each x where 6=count each x;
+    x: At uj From uj Between;
+    while[2<>exec first count each xy from x where loc=`SHOVEL;
+          x: x lj 1!select fr: loc, start: xy from x where null fr;
+          x: x lj 1!select to: loc, end: xy from x where null fr;
+          x: update xy: xy+'start, fr: ` from x where null to, 2=count each start;
+          x: update xy: 0.5*start+'end, fr: `, to: ` from x where not null to, 2=count each start, 2=count each end;
+          x: delete start, end from x
+         ];
+
+    "," sv string `long$exec first xy from x where loc=`SHOVEL
+ };
