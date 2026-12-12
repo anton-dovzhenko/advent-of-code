@@ -182,3 +182,40 @@ quad: {[a;b;c] d:(b*b)-4*a*c; ((neg b)+1 -1*sqrt d)%2*a};
         i
      }[count seed] each (100000000000000 + start) + til len
  };
+
+
+.aoc2026.d9.t1: {
+    x: trim each "\n" vs x;
+    N: count x;
+    x: (enlist (N)#"#"), x;
+    x: x, (enlist (N)#"#");
+    x: "#",'x;
+    x: x,'"#";
+
+    g: (!) . flip {((y mod x;y div x);z)}[count x]'[til count raze x;raze x];
+    map: (1 1 0 0;1 0 1 0;1 0 0 1;0 1 1 0;0 1 0 1;0 0 1 1)!"L|JF-7";
+    map,: (-1 -1 0 0;-1 0 -1 0;-1 0 0 -1;0 -1 -1 0;0 -1 0 -1;0 0 -1 -1)!"7-FJ|L";
+    score: "|-F7LJ" ! 2 3 5 7 11 13;
+    dots: count g;
+
+    while[dots>count where g=".";
+        dots: count where g=".";
+        g,: (!) . flip {[map;g;x]
+            c: x+/:(0 -1;1 0;0 1; -1 0);
+            top: g c 0;
+            right: g c 1;
+            bottom: g c 2;
+            left: g c 3;
+            top: $[top="."; 0; $[top in "|F7";1;-1]];
+            right: $[right="."; 0; $[right in "7J-";1;-1]];
+            bottom: $[bottom="."; 0; $[bottom in "|LJ";1;-1]];
+            left: $[left="."; 0; $[left in "FL-";1;-1]];
+            pos: (top;right;bottom;left);
+            if[2=sum pos=1; pos: 0|pos];
+            if[2=sum pos=-1; pos: 0&pos];
+            (x;"."^map pos)
+        }[map;g] each where g="."];
+
+    sum {[p;s] s * 1 + (-1+p 1) + 1000*(-1 + p 0)}'[key g;0^score value g]
+
+ };
