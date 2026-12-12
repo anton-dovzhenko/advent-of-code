@@ -122,4 +122,14 @@
     sum asc n
  };
 
-
+.aoc2026.d6.t1: {
+    x: "-" vs/:trim each "\n" vs x;
+    x[;0]: "J"$x[;0];
+    x[;1]: "J"$"," vs/:x[;1];
+    x: raze {x cross y} ./: x;
+    x: x, reverse each x;
+    while[9<count distinct x[;0];
+          keep: {where x=4} count each group x[;0];
+          x: x where (x[;0] in `u#keep)&(x[;1] in `u#keep)];
+    first where 4=count each group x[;0]
+ };
