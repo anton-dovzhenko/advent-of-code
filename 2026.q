@@ -1,3 +1,6 @@
+// Helper functions
+quad: {[a;b;c] d:(b*b)-4*a*c; ((neg b)+1 -1*sqrt d)%2*a};
+
 .aoc2026.d1: {
     x: "J"$trim each "\n" vs x;
     x: count each  group x;
@@ -162,4 +165,20 @@
     n: 0;
     while[count[seed] < start + len; seed,: reverse (n;n+1) sublist seed; n+:1];
     (start-1;len) sublist seed
+ };
+
+
+.aoc2026.d8.t2: {
+    x: last each ": " vs/: trim each "\n" vs x;
+    seed: x 0;
+    start: "J"$x 1;
+    len: "J"$x 2;
+    seed@ -1 +
+    {[s;i]
+        while[i>s;
+              m: ceiling max quad[1;1;2*s-i];
+              n: `long$(s + m * 0.5 * (m-1));
+              i: i - n; i: (2*m) - i];
+        i
+     }[count seed] each (100000000000000 + start) + til len
  };
