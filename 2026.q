@@ -244,4 +244,17 @@ quad: {[a;b;c] d:(b*b)-4*a*c; ((neg b)+1 -1*sqrt d)%2*a};
         sum raze value each res;
     } each x;
     prd x
- }
+ };
+
+
+.aoc2026.d11.t1: {
+    x: " if " vs/:6_'trim each "\n" vs x;
+    {[a;x]
+        expr: x 0;
+        clause: $[2=count x;x 1;"1b"];
+        expr: ssr[expr;"acc";string a];
+        clause: ssr[clause;"acc";string a];
+        clause: eval parse clause;
+        $[clause;eval parse expr;a]
+    } over 2026, x
+ };
