@@ -219,3 +219,29 @@ quad: {[a;b;c] d:(b*b)-4*a*c; ((neg b)+1 -1*sqrt d)%2*a};
     sum {[p;s] s * 1 + (-1+p 1) + 1000*(-1 + p 0)}'[key g;0^score value g]
 
  };
+
+
+.aoc2026.d10.t1: {
+    x: "\n\n" vs x;
+    x: {
+        x: trim each "\n" vs x;
+        getPos: {reverse each raze {x cross y}'[til count x; x]};
+        S: getPos where each x="S";
+        R: getPos where each x="@";
+        P: getPos where each x=".";
+        res: {[S;P;R]
+            first {
+                  s:x 0; i:x 1; p:x 2; r:x 3;
+                  if[0=count r; :x;];
+                  r:raze r+/:\:(-1 0;1 0;0 -1;0 1);
+                  found:r inter key s;
+                  r:r inter p;
+                  p:p except r;
+                  if[0<count found; s:found!(count found)#i];
+                  (s;i+1;p;r)
+              } over (S!(count S)#0W;1;P;R)
+        }[S; P] each enlist each R;
+        sum raze value each res;
+    } each x;
+    prd x
+ }
